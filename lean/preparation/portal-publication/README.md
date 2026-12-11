@@ -29,3 +29,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     A_{2k}=1+M_1 A_{2k-1},\qquad A_{2k+1}=\operatorname{oddPart}(A_{2k}).
     $$
     As in the derivation following Conjecture 3.3, use $r_A=m+1$ for the common length, where $m$ is the least positive integer such that $A_{2k}=x(x+1)$ and $A_{2k+1}=1$ for every integer $k\ge m$.
+
+## Source attribution
+
+Authors: Luis H. Gallardo, Olivier Rahavandrainy
+
+Location: Section 3.2, page 10, Conjecture 3.3. The counterexample is the degree thirty-two row of the first table on page 9. The recurrence is on pages 3 and 4. Corollary 2.9 and the derivation following Conjecture 3.3 specify the common length.
+
+Registration kind: `written-result`
+
+Luis H. Gallardo and Olivier Rahavandrainy proposed the formula and published the degree thirty-two orbit in the same preprint. Their table counts nine odd terms through the first one. Their terminal-pair convention gives common length ten, while the conjecture gives seventeen.
+
+Previous manuscript commit: `6d24328817a40d539a93a8988c2d8e0b247a47c4`
+
+## 中文题面
+
+对每个整数 $n\ge 4$，以 $A=x^n+x+1$ 为起点作二元多项式 Collatz 变换。令 $s$ 为满足 $2^{s+1}\le n$ 的最大正整数。猜想 3.3 断言偶、奇子序列都具有长度 $r_A=2^s+1$，其中共同长度按下文的终止对定义。
+
+作者在第 9 页给出的算例已否定该公式。取 $n=32$，首次出现的 $1$ 是 $A_{17}$，所以表中计入九个奇项。终止对首次出现在 $m=9$，故 $r_A=10$。此时 $s=4$，猜想公式给出 $17$。

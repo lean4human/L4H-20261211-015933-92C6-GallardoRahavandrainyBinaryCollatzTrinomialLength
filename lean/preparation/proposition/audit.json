@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree four is included. The lower bound already excludes negative and smaller integer exponents without requiring a separate hypothesis.",
+      "clause": "trinomial-domain",
+      "conclusion": "The input to the exact length assertion is A equal to x raised to n plus x plus one, as stated in the lead-in to Conjecture 3.3.",
+      "definitions": "The variable x is the indeterminate of the polynomial ring over the field of two elements. The starting polynomial is the indicated trinomial.",
+      "dependencies": "This clause uses the binary polynomial ring specified in Section 1 and the family explicitly introduced on page ten.",
+      "hypotheses": "The lower bound on the degree is explicit in Section 3.2. It makes the highest monomial distinct from the other two and ensures the start is nonzero.",
+      "nonvacuity": "The degree four start is a well-defined odd polynomial. Its value is one at zero and at one, as for every admissible start.",
+      "quantifiers": "The outer quantifier covers every degree at least four. The Lean domain of natural numbers agrees with this restricted integer domain.",
+      "scope_and_credit": "The starting family belongs to the external conjecture of Gallardo and Rahavandrainy in their October 2025 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree four selects one and degree thirty-two selects four. A degree equal to the upper power belongs to the next interval.",
+      "clause": "maximal-exponent",
+      "conclusion": "The strict successor inequality formalizes maximality, so the original choice of the parameter is preserved in the length assertion.",
+      "definitions": "Successive positive integer powers of two strictly increase. The lower inequality tests the chosen exponent and the strict upper inequality excludes the successor.",
+      "dependencies": "The equivalence uses only monotonicity of natural powers of two and the usual order of the natural numbers.",
+      "hypotheses": "The Lean hypotheses require a positive parameter and the lower power at most the degree. Page ten uses a non-strict inequality at this lower endpoint.",
+      "nonvacuity": "Every degree at least four admits the parameter because four is the first lower bound and powers of two increase without bound.",
+      "quantifiers": "For any admissible degree, the greatest positive exponent is unique. Quantifying over all natural numbers satisfying the interval selects that same exponent.",
+      "scope_and_credit": "This is the inclusive power boundary of the cited 2025 statement, which applies to Conjecture 3.3 itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When an exponent is zero the corresponding factor is one. The starting trinomial has both exponents zero and its odd part equals itself.",
+      "clause": "odd-part-and-initial-terms",
+      "conclusion": "Division by the monic product yields the odd quotient in the source. The same ring also supplies the multiplier x squared plus x plus one.",
+      "definitions": "Root multiplicities at zero and one give the two exact factor exponents. In characteristic two the factor for the root one is x plus one.",
+      "dependencies": "The definitions use the factorization displayed on page four and the oddness criterion and multiplier on page three.",
+      "hypotheses": "The nonzero input admits both valuations. The product of the respective powers is monic and divides the input since the linear factors are coprime.",
+      "nonvacuity": "The orbit never supplies the zero polynomial to this operation. The start is nonzero and a later even numerator has degree two above its odd predecessor.",
+      "quantifiers": "The odd part is applied to nonzero input polynomials along the orbit, including the specified starting trinomial, as in Section 1.",
+      "scope_and_credit": "The two valuations and the odd part are definitions from the authors. The use of monic division and root multiplicity is a Lean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one the even term uses the initial odd part. The Lean natural subtraction operates only in the positive branch of the even sequence.",
+      "clause": "positive-index-recurrence",
+      "conclusion": "Iterating oddStep applies the odd part to one plus the multiplier times the previous odd term and gives exactly the displayed recurrence.",
+      "definitions": "At index k the Lean oddTerm represents A subscript two k plus one. At index k the Lean evenTerm represents A subscript two k.",
+      "dependencies": "The recurrence is stated on page four and follows the valuation and multiplier definitions given in Section 1.",
+      "hypotheses": "For positive k, k minus one addresses the preceding odd term. At k equal to zero the separate branch supplies the original starting polynomial.",
+      "nonvacuity": "Odd terms are nonzero and the even numerator cannot vanish by degree. Dividing by the two exact factors again returns a nonzero odd term.",
+      "quantifiers": "The even and odd update formulas hold for every positive integer index. The zero index is reserved for the starting terms.",
+      "scope_and_credit": "These orbit definitions apply to the source conjecture without adding an equal-degree-block premise from Conjecture 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first odd one can occur before the first terminal pair. The odd term at index eight in the degree thirty-two orbit already equals one, while its even partner has degree eighteen.",
+      "clause": "least-persistent-terminal-pair",
+      "conclusion": "The target uses one plus that least index for the common length, as in the equality displayed after Conjecture 3.3 on page ten.",
+      "definitions": "The terminal pair consists of x times x plus one and the constant polynomial one. On a nonempty set of natural numbers this infimum is the least index.",
+      "dependencies": "The stabilization statement is on page four. Corollary 2.9 and the counting equation on page ten specify the convention used here.",
+      "hypotheses": "The nonzero start meets the hypothesis of Theorem 1.2, which gives eventual stabilization and hence a member of the set whose minimum is taken.",
+      "nonvacuity": "The terminal pair persists because the step from one gives x times x plus one and the odd part of that product is one.",
+      "quantifiers": "The infimum is taken over positive natural indices and each candidate requires the pair to hold for every subsequent index including itself.",
+      "scope_and_credit": "The page nine table reports the count through the first odd one. The manuscript follows the page ten common-length convention for the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree thirty-two the parameter is four. The actual common length is ten and the conjectured length is seventeen using the inclusive power boundary.",
+      "clause": "exact-common-length",
+      "conclusion": "The proposition asserts the positive exact equality with two raised to the parameter plus one. It can be settled by a Lean proof of its negation.",
+      "definitions": "Both sequences receive the common length defined as one plus the least positive persistent terminal-pair index.",
+      "dependencies": "The count in the paper after Conjecture 3.3 gives the intended equality. The purported implication from the equal-degree conjecture is a separate author argument.",
+      "hypotheses": "The source lead-in gives the trinomial and lower degree bound. Conjecture 3.3 selects the maximal positive parameter without any additional premise.",
+      "nonvacuity": "The source experiment gives a concrete orbit in the allowed family. The preceding positive odd degrees and the first terminal pair identify its finite common length.",
+      "quantifiers": "The equality is claimed for every admissible degree and its uniquely selected positive parameter, so a single admissible failure disproves the universal assertion.",
+      "scope_and_credit": "Gallardo and Rahavandrainy are credited for the original conjecture and the same-preprint degree thirty-two orbit. The uniform polynomial bound concerns a different assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "98d60a38a973e38b6f49b2d4422540c971ee16c928beb1428e294bb725cdabe0",
+  "repository": "lean4human/L4H-20261211-015933-92C6-GallardoRahavandrainyBinaryCollatzTrinomialLength",
+  "reviewer_operation": "site-review-nOmJZ4p1C7KrNe85kByrOLjY5Klu9a9U_Ew_Qbiavc4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reading covers every condition and the exact positive assertion in Conjecture 3.3 and its lead-in. The ring, odd part, initial terms and recurrence come from pages three and four. The least positive index for the persistent terminal pair gives the common count used on pages seven and ten. The manuscript counterexample is located in the first table of Section 3.2 on page nine and is checked using that same count. The original authors receive credit for both the conjecture and the published orbit.",
+  "source_digest": "a2f9714ee2cfd6fe48f2ad0918a40ca62cf8f57328d58d89b17278ee2fb39e82",
+  "target_id": "proposition"
+}

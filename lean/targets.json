@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015933-92C6-GallardoRahavandrainyBinaryCollatzTrinomialLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 4$, start the binary polynomial Collatz transformation at $A=x^n+x+1$. Let $s$ be the greatest positive integer with $2^{s+1}\\le n$. Conjecture 3.3 asserts that the even and odd sequences both have length $r_A=2^s+1$, using the common length defined by the terminal pair below.\n\nThe authors’ example on page 9 already refutes the formula. For $n=32$, the first $1$ is $A_{17}$, so the table counts nine odd terms. The terminal pair first occurs at $m=9$, which gives $r_A=10$. The formula predicts $17$ because $s=4$.",
+          "title": "Gallardo and Rahavandrainy’s Conjecture 3.3 on the exact Collatz length of binary trinomials",
+          "value": "Records the authors’ exact length conjecture for binary trinomials and the power-of-two boundary case from their table that refutes it."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 4$，以 $A=x^n+x+1$ 为起点作二元多项式 Collatz 变换。令 $s$ 为满足 $2^{s+1}\\le n$ 的最大正整数。猜想 3.3 断言偶、奇子序列都具有长度 $r_A=2^s+1$，其中共同长度按下文的终止对定义。\n\n作者在第 9 页给出的算例已否定该公式。取 $n=32$，首次出现的 $1$ 是 $A_{17}$，所以表中计入九个奇项。终止对首次出现在 $m=9$，故 $r_A=10$。此时 $s=4$，猜想公式给出 $17$。",
+          "title": "Gallardo 和 Rahavandrainy 关于二元三项式 Collatz 序列精确长度的猜想 3.3",
+          "value": "记录作者对二元三项式序列所提出的精确长度猜想，以及原文表中使猜想失效的二的幂边界情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Luis H. Gallardo",
+          "Olivier Rahavandrainy"
+        ],
+        "locator": "Section 3.2, page 10, Conjecture 3.3. The recurrence and common length are given in Section 1 on pages 3 and 4 and in Corollary 2.9 on page 7. The counterexample is in the first table of Section 3.2 on page 9.",
+        "path": "README.md",
+        "prior_credit": "Gallardo and Rahavandrainy proposed the formula and reported the orbit for the degree thirty-two trinomial in the same preprint.",
+        "revision": "6d24328817a40d539a93a8988c2d8e0b247a47c4",
+        "sha256": "c884cdfd3b1b36437b0b3dc7cbac2309bd5b4779d1304ceafd9611dc542ed3cc"
+      },
+      "state": "preparing",
+      "target_digest": "4c584e53ef1c4061d86b1312280b3e9c66c568e6cac52b1aa40d3def03faa5c2"
+    }
+  }
 }

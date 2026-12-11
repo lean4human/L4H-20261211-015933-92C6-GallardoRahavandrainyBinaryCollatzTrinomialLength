@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 4$, start the binary polynomial Collatz transformation at $A=x^n+x+1$. Let $s$ be the greatest positive integer with $2^{s+1}\\le n$. Conjecture 3.3 asserts that the even and odd sequences both have length $r_A=2^s+1$, using the common length defined by the terminal pair below.\n\nThe authors’ example on page 9 already refutes the formula. For $n=32$, the first $1$ is $A_{17}$, so the table counts nine odd terms. The terminal pair first occurs at $m=9$, which gives $r_A=10$. The formula predicts $17$ because $s=4$.",
@@ -29,11 +29,11 @@
           "Luis H. Gallardo",
           "Olivier Rahavandrainy"
         ],
-        "locator": "Section 3.2, page 10, Conjecture 3.3. The recurrence and common length are given in Section 1 on pages 3 and 4 and in Corollary 2.9 on page 7. The counterexample is in the first table of Section 3.2 on page 9.",
+        "locator": "Section 3.2, page 10, Conjecture 3.3. The counterexample is the degree thirty-two row of the first table on page 9. The recurrence is on pages 3 and 4. Corollary 2.9 and the derivation following Conjecture 3.3 specify the common length.",
         "path": "README.md",
-        "prior_credit": "Gallardo and Rahavandrainy proposed the formula and reported the orbit for the degree thirty-two trinomial in the same preprint.",
-        "revision": "6d24328817a40d539a93a8988c2d8e0b247a47c4",
-        "sha256": "c884cdfd3b1b36437b0b3dc7cbac2309bd5b4779d1304ceafd9611dc542ed3cc"
+        "prior_credit": "Luis H. Gallardo and Olivier Rahavandrainy proposed the formula and published the degree thirty-two orbit in the same preprint. Their table counts nine odd terms through the first one. Their terminal-pair convention gives common length ten, while the conjecture gives seventeen.",
+        "revision": "81ec0d74be29b9abe8588a124e58643953ff0d43",
+        "sha256": "cf473b8125fe4d359edb4e64fd1fe01a1d32d7ee5725e98314b632dd10aeb618"
       },
       "state": "preparing",
       "target_digest": "4c584e53ef1c4061d86b1312280b3e9c66c568e6cac52b1aa40d3def03faa5c2"

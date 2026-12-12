@@ -8,7 +8,9 @@ def wishpool_target_prop : Prop :=
     let oddPart (p : Polynomial (ZMod 2)) :=
       Polynomial.divByMonic p (x ^ (p.rootMultiplicity 0) * (x + 1) ^ (p.rootMultiplicity 1))
     let oddStep (p : Polynomial (ZMod 2)) := oddPart (1 + multiplier * p)
-    let oddTerm (k : ℕ) := Function.iterate oddStep k (oddPart start)
+    let oddTerm (k : ℕ) :=
+      Nat.rec (motive := fun _ => Polynomial (ZMod 2))
+        (oddPart start) (fun _ previous => oddStep previous) k
     let evenTerm (k : ℕ) := if k = 0 then start else 1 + multiplier * oddTerm (k - 1)
     let m : ℕ := sInf {t : ℕ | 1 ≤ t ∧ ∀ k : ℕ, t ≤ k →
       evenTerm k = x * (x + 1) ∧ oddTerm k = 1}

@@ -32,7 +32,7 @@ Registration kind: `written-result`
 
 Luis H. Gallardo and Olivier Rahavandrainy proposed the formula and published the degree thirty-two orbit in the same preprint. Their table counts nine odd terms through the first one. Their terminal-pair convention gives common length ten, while the conjecture gives seventeen.
 
-Previous manuscript commit: `81ec0d74be29b9abe8588a124e58643953ff0d43`
+Previous manuscript commit: `6ae599b183d8f0be08d292d7a5fa219511423fcd`
 
 ## 中文题面
 

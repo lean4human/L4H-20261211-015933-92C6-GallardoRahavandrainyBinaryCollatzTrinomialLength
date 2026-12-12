@@ -32,11 +32,11 @@
         "locator": "Section 3.2, page 10, Conjecture 3.3. The counterexample is the degree thirty-two row of the first table of Section 3.2 on page 9. The recurrence is on pages 3 and 4. Corollary 2.9 and the derivation following Conjecture 3.3 specify the common length.",
         "path": "README.md",
         "prior_credit": "Luis H. Gallardo and Olivier Rahavandrainy proposed the formula and published the degree thirty-two orbit in the same preprint. Their table counts nine odd terms through the first one. Their terminal-pair convention gives common length ten, while the conjecture gives seventeen.",
-        "revision": "6ae599b183d8f0be08d292d7a5fa219511423fcd",
-        "sha256": "a2f9714ee2cfd6fe48f2ad0918a40ca62cf8f57328d58d89b17278ee2fb39e82"
+        "revision": "a2590fc95447407cddbd08504a72238a21d644ce",
+        "sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412"
       },
       "state": "preparing",
-      "target_digest": "4c584e53ef1c4061d86b1312280b3e9c66c568e6cac52b1aa40d3def03faa5c2"
+      "target_digest": "86289f58ca59309eb4ef6407a115c86234b413ae56dac9f34e9e35e3eb391755"
     }
   }
 }

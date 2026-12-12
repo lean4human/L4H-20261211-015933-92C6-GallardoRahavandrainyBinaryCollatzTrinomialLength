@@ -24,6 +24,30 @@
           "value": "记录作者对二元三项式序列所提出的精确长度猜想，以及原文表中使猜想失效的二的幂边界情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Equality at the lower power is included. The first admissible degree is four. At degree thirty-two the source table counts nine odd terms through the first one. The preceding odd term has degree sixteen, so its even successor at full index sixteen has degree eighteen. The persistent pair starts at paired index nine.",
+        "correspondence": {
+          "conclusion": "The common length in the positive conjecture is two raised to the selected parameter plus one. The page nine orbit gives a disproof of that equality at degree thirty-two.",
+          "correspondence": "The natural number recursor starts at the odd part of the input and takes one odd update at each successor. The even branch uses the preceding odd index. The infimum over natural numbers gives the least positive index of the persistent terminal pair.",
+          "definitions": "Section 1 gives the binary polynomial ring, the multiplier and the odd-part orbit. Theorem 1.2, Corollary 2.9 and the displayed equation on page ten give stabilization and the common-length convention.",
+          "hypotheses": "The degree is at least four. The selected parameter is positive, and its lower power of two is at most the degree while the next power is strictly greater.",
+          "reviewer": "site-review-a_U_JKvqi3p7yb8FbS0D1WZ-Cb115dNqXMWUg3hx5hU",
+          "scope": "The formal statement represents the independently numbered exact-length conjecture. Conjecture 3.2 treats equal degrees and the separate polynomial upper bound applies to all nonzero starting polynomials.",
+          "source_statement": "The lead-in and Conjecture 3.3 in Section 3.2 on page ten of arXiv version one state the exact common-length formula for every binary trinomial in the specified family."
+        },
+        "dependencies": "Section 1 defines the orbit. Theorem 1.2 provides stabilization. The displayed count on page ten explicitly adopts the common length as one plus the persistent paired index. The first Section 3.2 table on page nine supplies the degree thirty-two counterexample.",
+        "domains": "The exponents and orbit indices are natural numbers. The written lower bounds make these quantified domains equivalent to the restricted integer domains in the manuscript. Polynomial operations are over the field with two elements.",
+        "evidence": {
+          "audit_sha256": "6ec9a5fdb4fe90dfdda55adc3273580794864bd080639845f135b3ee4335ba04",
+          "owner_pull_request": 2,
+          "proposal_sha256": "18c9d0c7d28b2cf2700f42fff21124b8bc435e1f7b4baf14ec125a2707b45196"
+        },
+        "nonvacuity": "Every degree at least four selects a unique positive power parameter and supplies a nonzero starting trinomial. Theorem 1.2 ensures the set of positive persistent terminal-pair indices is nonempty.",
+        "preparer": "site-publication-a2590fc95447407cddbd08504a72238a21d644ce",
+        "reviewer": "site-review-a_U_JKvqi3p7yb8FbS0D1WZ-Cb115dNqXMWUg3hx5hU",
+        "source_sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412",
+        "target_digest": "86289f58ca59309eb4ef6407a115c86234b413ae56dac9f34e9e35e3eb391755"
+      },
       "source": {
         "authors": [
           "Luis H. Gallardo",
@@ -35,7 +59,7 @@
         "revision": "a2590fc95447407cddbd08504a72238a21d644ce",
         "sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86289f58ca59309eb4ef6407a115c86234b413ae56dac9f34e9e35e3eb391755"
     }
   }

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 4$, start the binary polynomial Collatz transformation at $A=x^n+x+1$.",
+      "id": "trinomial-domain",
+      "lean_fragment": "∀ n s : ℕ, 4 ≤ n → 1 ≤ s → 2 ^ (s + 1) ≤ n → n < 2 ^ (s + 2) →\n    let x : Polynomial (ZMod 2) := Polynomial.X\n    let multiplier := x ^ 2 + x + 1\n    let start := x ^ n + x + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s$ be the greatest positive integer with $2^{s+1}\\le n$.",
+      "id": "maximal-exponent",
+      "lean_fragment": "∀ n s : ℕ, 4 ≤ n → 1 ≤ s → 2 ^ (s + 1) ≤ n → n < 2 ^ (s + 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb F_2[x]$ and put $M_1=x^2+x+1$. For a nonzero polynomial $P$, let $v_x(P)$ and $v_{x+1}(P)$ be the largest nonnegative exponents for which the corresponding powers of $x$ and $x+1$ divide $P$. Its odd part is\n$$\n\\operatorname{oddPart}(P)=\\frac{P}{x^{v_x(P)}(x+1)^{v_{x+1}(P)}}.\n$$\nDefine $A_0=A$, $A_1=\\operatorname{oddPart}(A_0)$",
+      "id": "odd-part-and-initial-terms",
+      "lean_fragment": "let x : Polynomial (ZMod 2) := Polynomial.X\n    let multiplier := x ^ 2 + x + 1\n    let start := x ^ n + x + 1\n    let oddPart (p : Polynomial (ZMod 2)) :=\n      Polynomial.divByMonic p (x ^ (p.rootMultiplicity 0) * (x + 1) ^ (p.rootMultiplicity 1))\n    let oddStep (p : Polynomial (ZMod 2)) := oddPart (1 + multiplier * p)\n    let oddTerm (k : ℕ) :=\n      Nat.rec (motive := fun _ => Polynomial (ZMod 2))\n        (oddPart start) (fun _ previous => oddStep previous) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A_0=A$, $A_1=\\operatorname{oddPart}(A_0)$ and, for every integer $k\\ge 1$, set\n$$\nA_{2k}=1+M_1 A_{2k-1},\\qquad A_{2k+1}=\\operatorname{oddPart}(A_{2k}).",
+      "id": "positive-index-recurrence",
+      "lean_fragment": "let oddStep (p : Polynomial (ZMod 2)) := oddPart (1 + multiplier * p)\n    let oddTerm (k : ℕ) :=\n      Nat.rec (motive := fun _ => Polynomial (ZMod 2))\n        (oddPart start) (fun _ previous => oddStep previous) k\n    let evenTerm (k : ℕ) := if k = 0 then start else 1 + multiplier * oddTerm (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As in the derivation following Conjecture 3.3, use $r_A=m+1$ for the common length, where $m$ is the least positive integer such that $A_{2k}=x(x+1)$ and $A_{2k+1}=1$ for every integer $k\\ge m$.",
+      "id": "least-persistent-terminal-pair",
+      "lean_fragment": "let m : ℕ := sInf {t : ℕ | 1 ≤ t ∧ ∀ k : ℕ, t ≤ k →\n      evenTerm k = x * (x + 1) ∧ oddTerm k = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 3.3 asserts that the even and odd sequences both have length $r_A=2^s+1$, using the common length defined by the terminal pair below.",
+      "id": "exact-common-length",
+      "lean_fragment": "let m : ℕ := sInf {t : ℕ | 1 ≤ t ∧ ∀ k : ℕ, t ≤ k →\n      evenTerm k = x * (x + 1) ∧ oddTerm k = 1}\n    m + 1 = 2 ^ s + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a2590fc95447407cddbd08504a72238a21d644ce",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the length as one plus the first persistent terminal-pair index. The published degree thirty-two orbit has common length ten. The conjecture predicts seventeen at that degree.",
+      "credit": "Luis H. Gallardo and Olivier Rahavandrainy proposed Conjecture Three point Three in their October 2025 preprint. They published the degree thirty-two orbit in the first table of Section Three point Two on page nine.",
+      "motivation": "Gallardo and Rahavandrainy asked for the exact common length of the even and odd sequences in the binary polynomial Collatz transformation for a family of trinomials.",
+      "statement": "For every integer $n\\ge 4$, start the binary polynomial Collatz transformation at $A=x^n+x+1$. Let $s$ be the greatest positive integer with $2^{s+1}\\le n$. Conjecture 3.3 asserts that the even and odd sequences both have length $r_A=2^s+1$, using the common length defined by the terminal pair below.\n\nThe authors’ example on page 9 already refutes the formula. For $n=32$, the first $1$ is $A_{17}$, so the table counts nine odd terms. The terminal pair first occurs at $m=9$, which gives $r_A=10$. The formula predicts $17$ because $s=4$.",
+      "title": "Gallardo and Rahavandrainy’s Conjecture 3.3 on the exact Collatz length of binary trinomials"
+    },
+    "zh": {
+      "contribution": "形式化命题用首次持续出现的终止对下标加一确定共同长度。原文三十二次轨道的共同长度为十，猜想在这个次数给出十七。",
+      "credit": "Luis H. Gallardo 和 Olivier Rahavandrainy 在二〇二五年十月预印本第三点二节提出该节的第二项猜想，并在该节第九页第一张表公布三十二次轨道。",
+      "motivation": "Gallardo 和 Rahavandrainy 对一族二元三项式提出猜想，预测它们在多项式 Collatz 变换中的偶、奇子序列具有怎样的精确共同长度。",
+      "statement": "对每个整数 $n\\ge 4$，以 $A=x^n+x+1$ 为起点作二元多项式 Collatz 变换。令 $s$ 为满足 $2^{s+1}\\le n$ 的最大正整数。猜想 3.3 断言偶、奇子序列都具有长度 $r_A=2^s+1$，其中共同长度按终止对约定定义。\n\n作者在第 9 页给出的算例已否定该公式。取 $n=32$，首次出现的 $1$ 是 $A_{17}$，所以表中计入九个奇项。终止对首次出现在 $m=9$，故 $r_A=10$。此时 $s=4$，猜想公式给出 $17$。",
+      "title": "Gallardo 和 Rahavandrainy 关于二元三项式 Collatz 序列精确长度的猜想 3.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015933-92C6-GallardoRahavandrainyBinaryCollatzTrinomialLength",
+  "review_scope": {
+    "boundary_cases": "Equality at the lower power is included. The first admissible degree is four. At degree thirty-two the source table counts nine odd terms through the first one. The preceding odd term has degree sixteen, so its even successor at full index sixteen has degree eighteen. The persistent pair starts at paired index nine.",
+    "correspondence": {
+      "conclusion": "The common length in the positive conjecture is two raised to the selected parameter plus one. The page nine orbit gives a disproof of that equality at degree thirty-two.",
+      "correspondence": "The natural number recursor starts at the odd part of the input and takes one odd update at each successor. The even branch uses the preceding odd index. The infimum over natural numbers gives the least positive index of the persistent terminal pair.",
+      "definitions": "Section 1 gives the binary polynomial ring, the multiplier and the odd-part orbit. Theorem 1.2, Corollary 2.9 and the displayed equation on page ten give stabilization and the common-length convention.",
+      "hypotheses": "The degree is at least four. The selected parameter is positive, and its lower power of two is at most the degree while the next power is strictly greater.",
+      "reviewer": "site-review-a_U_JKvqi3p7yb8FbS0D1WZ-Cb115dNqXMWUg3hx5hU",
+      "scope": "The formal statement represents the independently numbered exact-length conjecture. Conjecture 3.2 treats equal degrees and the separate polynomial upper bound applies to all nonzero starting polynomials.",
+      "source_statement": "The lead-in and Conjecture 3.3 in Section 3.2 on page ten of arXiv version one state the exact common-length formula for every binary trinomial in the specified family."
+    },
+    "dependencies": "Section 1 defines the orbit. Theorem 1.2 provides stabilization. The displayed count on page ten explicitly adopts the common length as one plus the persistent paired index. The first Section 3.2 table on page nine supplies the degree thirty-two counterexample.",
+    "domains": "The exponents and orbit indices are natural numbers. The written lower bounds make these quantified domains equivalent to the restricted integer domains in the manuscript. Polynomial operations are over the field with two elements.",
+    "nonvacuity": "Every degree at least four selects a unique positive power parameter and supplies a nonzero starting trinomial. Theorem 1.2 ensures the set of positive persistent terminal-pair indices is nonempty.",
+    "preparer": "site-publication-a2590fc95447407cddbd08504a72238a21d644ce",
+    "reviewer": "site-review-a_U_JKvqi3p7yb8FbS0D1WZ-Cb115dNqXMWUg3hx5hU",
+    "source_sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412",
+    "target_digest": "86289f58ca59309eb4ef6407a115c86234b413ae56dac9f34e9e35e3eb391755"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Luis H. Gallardo",
+      "Olivier Rahavandrainy"
+    ],
+    "locator": "Section 3.2, page 10, Conjecture 3.3. The counterexample is the degree thirty-two row of the first table of Section 3.2 on page 9. The recurrence is on pages 3 and 4. Corollary 2.9 and the derivation following Conjecture 3.3 specify the common length.",
+    "path": "README.md",
+    "prior_credit": "Luis H. Gallardo and Olivier Rahavandrainy proposed the formula and published the degree thirty-two orbit in the same preprint. Their table counts nine odd terms through the first one. Their terminal-pair convention gives common length ten, while the conjecture gives seventeen.",
+    "revision": "a2590fc95447407cddbd08504a72238a21d644ce",
+    "sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412"
+  },
+  "source_digest": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412",
+  "sources": {
+    "README.md": {
+      "sha256": "4f14f9c963fd97a2972f190a2afa4a80319648442d216bdb700f476c54bff412"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n s : ℕ, 4 ≤ n → 1 ≤ s → 2 ^ (s + 1) ≤ n → n < 2 ^ (s + 2) →\n    let x : Polynomial (ZMod 2) := Polynomial.X\n    let multiplier := x ^ 2 + x + 1\n    let start := x ^ n + x + 1\n    let oddPart (p : Polynomial (ZMod 2)) :=\n      Polynomial.divByMonic p (x ^ (p.rootMultiplicity 0) * (x + 1) ^ (p.rootMultiplicity 1))\n    let oddStep (p : Polynomial (ZMod 2)) := oddPart (1 + multiplier * p)\n    let oddTerm (k : ℕ) :=\n      Nat.rec (motive := fun _ => Polynomial (ZMod 2))\n        (oddPart start) (fun _ previous => oddStep previous) k\n    let evenTerm (k : ℕ) := if k = 0 then start else 1 + multiplier * oddTerm (k - 1)\n    let m : ℕ := sInf {t : ℕ | 1 ≤ t ∧ ∀ k : ℕ, t ≤ k →\n      evenTerm k = x * (x + 1) ∧ oddTerm k = 1}\n    m + 1 = 2 ^ s + 1\n",
+    "state": "preparing",
+    "target_digest": "86289f58ca59309eb4ef6407a115c86234b413ae56dac9f34e9e35e3eb391755"
+  },
+  "target_id": "proposition"
+}
